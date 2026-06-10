@@ -12,10 +12,11 @@ client = openai.OpenAI(
 )
 
 response = client.chat.completions.create(
-    model="openrouter/free",
+    # model="openrouter/free",
+    model="google/gemini-2.5-pro",
     messages=[
         {"role": "system", "content": "You are a helpful assistant."},
-        {"role": "user", "content": "What is the capital of France?"}
+        {"role": "user", "content": "Tell me who are you?"}
     ]
 )
 
