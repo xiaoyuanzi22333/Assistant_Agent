@@ -1,0 +1,7 @@
+.git
+__pycache__
+*.pyc
+.env
+data/
+cert.pem
+key.pem

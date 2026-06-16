@@ -1,0 +1,16 @@
+services:
+  bot-backend:
+    build: .
+    image: bot-backend:latest
+    container_name: bot-backend
+    restart: unless-stopped
+    shm_size: "1gb"
+    ports:
+      - "12000:12000"
+    env_file:
+      - .env
+    environment:
+      AUTH_DB_PATH: /data/auth/auth.sqlite3
+    volumes:
+      - ./data:/app/data
+      - ../vite-project/usr_system:/data/auth:ro

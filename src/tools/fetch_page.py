@@ -38,7 +38,10 @@ def _fetch_url_text(url: str) -> tuple[str, str | None]:
         return "", "missing package. Run: pip install playwright && playwright install chromium"
 
     with sync_playwright() as pw:
-        browser = pw.chromium.launch(headless=True)
+        browser = pw.chromium.launch(
+            headless=True,
+            args=["--no-sandbox", "--disable-dev-shm-usage"],
+        )
         try:
             page = browser.new_page(user_agent=_USER_AGENT)
             page.goto(url, wait_until="domcontentloaded", timeout=_FETCH_TIMEOUT_MS)

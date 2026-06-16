@@ -321,7 +321,6 @@ def chat_stream():
     def generate():
         emitted_tool_starts: set[str] = set()
         try:
-            model_label = MODEL_OPTIONS[model_key]["label"]
             yield _sse_line(
                 {"type": "status", "message": f"Request received. Working on it…"}
             )

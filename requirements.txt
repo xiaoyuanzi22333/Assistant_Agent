@@ -1,0 +1,9 @@
+flask
+gunicorn
+python-dotenv
+langchain
+langchain-openai
+langgraph
+langgraph-checkpoint-sqlite
+ddgs
+playwright==1.60.0
